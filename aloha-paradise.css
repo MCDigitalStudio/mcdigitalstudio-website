@@ -1,6 +1,10 @@
 /* ===========================
    GLOBAL STYLES
 =========================== */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 150px;
+}
 
 * {
     margin: 0;
@@ -24,16 +28,21 @@ img {
 =========================== */
 
 nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 30px 70px;
-    background: white;
+    padding: 35px 70px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
 }
 
 .logo {
     font-family: "Playfair Display", serif;
-    font-size: 30px;
+    font-size: 40px;
     font-weight: 700;
     color: #2f7d5f;
 }
@@ -41,17 +50,35 @@ nav {
 nav ul {
     display: flex;
     list-style: none;
-    gap: 35px;
+    gap: 45px;
 }
 
 nav a {
+    position: relative;
     text-decoration: none;
     color: #2f2a24;
+    font-size: 18px;
     font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: #2f7d5f;
+    transition: width 0.25s ease;
 }
 
 nav a:hover {
     color: #2f7d5f;
+}
+
+nav a:hover::after {
+    width: 100%;
 }
 
 /* ===========================
@@ -542,4 +569,290 @@ nav a:hover {
     border: none;
     cursor: pointer;
     width: fit-content;
+}
+/* ===========================
+   FOOTER
+=========================== */
+
+.site-footer {
+    background: #1f4f3f;
+    color: white;
+    margin-top: 100px;
+    padding: 70px 40px 25px;
+}
+
+.footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+}
+
+.footer-brand h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.footer-brand p {
+    max-width: 480px;
+    color: rgba(255,255,255,.78);
+    line-height: 1.8;
+}
+
+.footer-links,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,.82);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-contact p {
+    color: rgba(255,255,255,.78);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 50px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,.18);
+    text-align: center;
+    color: rgba(255,255,255,.65);
+    font-size: 14px;
+}
+
+/* ===========================
+   FINAL POLISH
+=========================== */
+
+.btn,
+.secondary-btn,
+.champion-card,
+.why-card,
+.dog-card,
+.puppy-card,
+.gallery-grid img {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background: #256b50;
+    box-shadow: 0 12px 28px rgba(47, 125, 95, 0.22);
+}
+
+.secondary-btn:hover {
+    transform: translateY(-3px);
+    background: #f4eadc;
+}
+
+.why-card:hover,
+.champion-card:hover,
+.dog-card:hover,
+.puppy-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.12);
+}
+
+.gallery-grid img:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+.inquiry-form input:focus,
+.inquiry-form textarea:focus {
+    outline: none;
+    border-color: #2f7d5f;
+    box-shadow: 0 0 0 3px rgba(47, 125, 95, 0.12);
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+
+@media (max-width: 900px) {
+
+    nav {
+        padding: 24px 30px;
+    }
+
+    nav ul {
+        gap: 18px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        margin: 60px auto;
+        gap: 45px;
+    }
+
+    .hero-text {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 54px;
+    }
+
+    .hero-buttons,
+    .trust-points {
+        justify-content: center;
+    }
+
+    .why-grid,
+    .champions-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dogs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-section {
+        grid-template-columns: 1fr;
+        padding: 45px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    html {
+        scroll-padding-top: 200px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px 18px;
+        }
+
+    .logo {
+        font-size: 32px;
+        line-height: 1.1;
+        text-align: center;
+    }
+
+    nav ul {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+
+    .hero {
+        padding: 0 22px;
+        margin: 45px auto;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .hero-image {
+       margin-top: 20px;
+    }
+
+    .hero-image img {
+        height: 430px;
+    }
+
+        .trust-points {
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .why-section,
+    .champions-section,
+    .gallery-section,
+    .dogs-section {
+        padding: 0 22px;
+        margin: 70px auto;
+    }
+
+    .why-section h2,
+    .champions-section h2,
+    .gallery-section h2,
+    .dogs-section h2,
+    .available-puppies h2,
+    .contact-text h2 {
+        font-size: 38px;
+    }
+
+    .why-grid,
+    .champions-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dog-card {
+        grid-template-columns: 1fr;
+    }
+
+    .dog-card img {
+        min-height: 380px;
+    }
+
+    .available-puppies {
+        padding: 60px 22px 30px;
+    }
+
+    .puppy-card {
+        max-width: 100%;
+    }
+
+    .contact-section {
+        margin: 70px 22px;
+        padding: 32px 24px;
+    }
+
+    .stats {
+        margin: 60px 22px;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
 }
